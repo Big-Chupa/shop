@@ -1,0 +1,1234 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>Big Chupa Shop — Full</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;800&display=swap"
+      rel="stylesheet"
+    />
+    <style>
+      :root {
+        --yellow: #facc15;
+        --bg: #f6f7f9;
+        --card: #ffffff;
+        --muted: #64748b;
+        --shadow: 0 12px 32px rgba(2, 6, 23, 0.08);
+        --maxw: 1200px;
+      }
+      * {
+        box-sizing: border-box;
+      }
+      html,
+      body {
+        height: 100%;
+      }
+      body {
+        font-family: "Poppins", system-ui, -apple-system, Segoe UI, Roboto,
+          Helvetica, Arial;
+        background: var(--bg);
+        color: #0f172a;
+        margin: 0;
+        -webkit-font-smoothing: antialiased;
+        scroll-behavior: smooth;
+      }
+
+      /* ===== Header (fixed) ===== */
+      header {
+        position: fixed;
+        top: 0;
+        left: 0;
+        right: 0;
+        z-index: 1200;
+        backdrop-filter: blur(6px);
+        background: linear-gradient(
+          180deg,
+          rgba(255, 255, 255, 0.95),
+          rgba(255, 255, 255, 0.9)
+        );
+        box-shadow: 0 6px 18px rgba(2, 6, 23, 0.06);
+        transition: box-shadow 0.24s ease, background 0.24s ease;
+      }
+      .nav {
+        max-width: var(--maxw);
+        margin: 0 auto;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        padding: 14px 20px;
+        gap: 12px;
+      }
+      .brand {
+        display: flex;
+        align-items: center;
+        gap: 12px;
+      }
+      .logo {
+        font-weight: 800;
+        color: var(--yellow);
+        font-size: 1.15rem;
+      }
+      nav .links {
+        display: flex;
+        align-items: center;
+        gap: 12px;
+      }
+      nav a {
+        color: #0f172a;
+        text-decoration: none;
+        padding: 8px;
+        border-radius: 8px;
+        font-weight: 600;
+      }
+      nav a:hover {
+        background: #fff8e6;
+      }
+      .actions {
+        display: flex;
+        align-items: center;
+        gap: 12px;
+      }
+      .cart-btn {
+        position: relative;
+        background: transparent;
+        border: 0;
+        padding: 8px;
+        border-radius: 10px;
+        cursor: pointer;
+      }
+      .cart-badge {
+        position: absolute;
+        top: 2px;
+        right: 2px;
+        background: var(--yellow);
+        color: #081124;
+        font-weight: 700;
+        padding: 3px 7px;
+        border-radius: 999px;
+        font-size: 12px;
+        box-shadow: var(--shadow);
+      }
+      .hamburger {
+        display: none;
+        flex-direction: column;
+        cursor: pointer;
+        width: 44px;
+        height: 36px;
+        justify-content: center;
+        align-items: center;
+      }
+      .hamburger span {
+        width: 22px;
+        height: 2px;
+        background: #0f172a;
+        margin: 3px 0;
+        border-radius: 2px;
+        transition: all 0.25s;
+      }
+
+      /* Mobile nav */
+      .mobile-nav {
+        display: none;
+        flex-direction: column;
+        background: var(--card);
+        position: absolute;
+        top: 64px;
+        left: 0;
+        right: 0;
+        padding: 12px 18px;
+        box-shadow: 0 12px 40px rgba(2, 6, 23, 0.08);
+        opacity: 0;
+        transform-origin: top;
+        transition: all 0.28s ease;
+      }
+      .mobile-nav.show {
+        display: flex;
+        opacity: 1;
+        transform: translateY(0);
+      }
+      @media (max-width: 768px) {
+        /* Always show .reveal elements on mobile in case JS fails */
+        .reveal {
+          opacity: 1 !important;
+          transform: none !important;
+        }
+        nav .links {
+          display: none;
+        }
+        .hamburger {
+          display: flex;
+        }
+        .mobile-nav a {
+          padding: 12px 8px;
+          border-bottom: 1px solid #f1f5f9;
+          color: #0f172a;
+          text-decoration: none;
+        }
+      }
+
+      /* ===== Page sections & layout ===== */
+      main {
+        padding-top: 82px;
+      } /* header space */
+      .container {
+        max-width: var(--maxw);
+        margin: 0 auto;
+        padding: 20px;
+      }
+      .hero {
+        display: grid;
+        grid-template-columns: 1fr 420px;
+        gap: 24px;
+        align-items: center;
+        padding: 40px 20px;
+      }
+      .hero-left h1 {
+        font-size: 2.6rem;
+        margin-bottom: 10px;
+        letter-spacing: -0.02em;
+        color: var(--yellow);
+      }
+      .hero-left p {
+        color: var(--muted);
+        line-height: 1.6;
+      }
+      .hero-cta {
+        margin-top: 18px;
+        display: flex;
+        gap: 12px;
+      }
+      .btn {
+        background: var(--yellow);
+        border: 0;
+        padding: 11px 18px;
+        border-radius: 10px;
+        font-weight: 700;
+        cursor: pointer;
+        box-shadow: 0 8px 24px rgba(250, 204, 21, 0.16);
+        transition: transform 0.18s ease;
+      }
+      .ghost {
+        background: #fff;
+        border: 1px solid #e6e9ef;
+        color: #111;
+        padding: 10px 16px;
+        border-radius: 10px;
+      }
+      .hero-right {
+        display: grid;
+        grid-template-columns: repeat(2, 1fr);
+        gap: 12px;
+      }
+      .mini-card {
+        background: var(--card);
+        border-radius: 12px;
+        padding: 6px;
+        overflow: hidden;
+        box-shadow: var(--shadow);
+      }
+      .mini-card img {
+        width: 100%;
+        height: 110px;
+        object-fit: cover;
+        display: block;
+      }
+
+      .section {
+        padding: 28px 20px;
+      }
+      .section h2 {
+        font-size: 1.5rem;
+        margin-bottom: 6px;
+      }
+      .section p {
+        color: var(--muted);
+        margin-bottom: 14px;
+      }
+
+      .grid {
+        display: grid;
+        gap: 16px;
+      }
+      .grid.featured {
+        grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      }
+
+      .card {
+        background: var(--card);
+        border-radius: 14px;
+        overflow: hidden;
+        box-shadow: var(--shadow);
+        transition: transform 0.22s ease, box-shadow 0.22s ease;
+      }
+      .card:hover {
+        transform: translateY(-8px);
+        box-shadow: 0 20px 50px rgba(10, 20, 50, 0.12);
+      }
+      .card img {
+        width: 100%;
+        height: 160px;
+        object-fit: cover;
+        display: block;
+      }
+      .card-body {
+        padding: 14px;
+      }
+      .card-title {
+        font-weight: 700;
+      }
+      .card-desc {
+        color: var(--muted);
+        font-size: 0.93rem;
+        margin-top: 8px;
+      }
+      .card-line {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        margin-top: 12px;
+      }
+      .price {
+        font-weight: 800;
+      }
+      .card-actions {
+        display: flex;
+        gap: 8px;
+        margin-top: 12px;
+      }
+      .small-btn {
+        padding: 8px 12px;
+        border-radius: 10px;
+        border: 0;
+        cursor: pointer;
+      }
+      .add {
+        background: var(--yellow);
+        color: #081124;
+        font-weight: 700;
+      }
+      .view {
+        background: #fff;
+        border: 1px solid #eef2ff;
+      }
+
+      .banner {
+        background: linear-gradient(90deg, #fff8e1 0%, #fff 100%);
+        padding: 20px;
+        margin: 22px 0;
+        border-radius: 12px;
+      }
+
+      .shop-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fill, minmax(210px, 1fr));
+        gap: 16px;
+      }
+
+      footer {
+        margin-top: 30px;
+        background: #071024;
+        color: #dbeafe;
+        padding: 28px 20px;
+      }
+      footer .wrap {
+        max-width: var(--maxw);
+        margin: 0 auto;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 12px;
+      }
+
+      /* ===== Cart drawer (slide in from right) ===== */
+      .cart-drawer {
+        position: fixed;
+        right: 0;
+        top: 0;
+        bottom: 0;
+        width: 420px;
+        background: #fff;
+        box-shadow: -24px 0 60px rgba(2, 6, 23, 0.12);
+        transform: translateX(110%);
+        transition: transform 0.34s cubic-bezier(0.2, 0.9, 0.3, 1);
+        z-index: 1400;
+        display: flex;
+        flex-direction: column;
+      }
+      .cart-drawer.open {
+        transform: translateX(0);
+      }
+      .cart-head {
+        padding: 18px;
+        border-bottom: 1px solid #f1f5f9;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+      }
+      .cart-body {
+        padding: 16px;
+        flex: 1;
+        overflow: auto;
+      }
+      .cart-item {
+        display: flex;
+        gap: 12px;
+        padding: 12px 6px;
+        border-radius: 10px;
+        align-items: center;
+      }
+      .cart-item img {
+        width: 72px;
+        height: 56px;
+        object-fit: cover;
+        border-radius: 8px;
+      }
+      .cart-meta {
+        flex: 1;
+      }
+      .cart-meta h4 {
+        margin: 0;
+        font-weight: 700;
+      }
+      .qty-controls {
+        display: flex;
+        align-items: center;
+        gap: 8px;
+        margin-top: 8px;
+      }
+      .qty-controls button {
+        width: 30px;
+        height: 30px;
+        border-radius: 8px;
+        border: 1px solid #e6e9ef;
+        background: #fff;
+      }
+      .cart-foot {
+        padding: 16px;
+        border-top: 1px solid #f1f5f9;
+      }
+      .cart-total {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        font-weight: 800;
+        font-size: 1.05rem;
+        margin-bottom: 12px;
+      }
+
+      /* ===== Modal ===== */
+      .modal-backdrop {
+        position: fixed;
+        inset: 0;
+        background: rgba(2, 6, 23, 0.45);
+        display: none;
+        align-items: center;
+        justify-content: center;
+        padding: 20px;
+        z-index: 1600;
+      }
+      .modal-backdrop.show {
+        display: flex;
+      }
+      .modal {
+        background: #fff;
+        border-radius: 14px;
+        max-width: 900px;
+        width: 100%;
+        overflow: hidden;
+        box-shadow: 0 30px 80px rgba(2, 6, 23, 0.2);
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+      }
+      .modal img {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+      }
+      .modal-content {
+        padding: 22px;
+      }
+      .close-btn {
+        background: #fff;
+        border: 1px solid #e6e9ef;
+        padding: 8px;
+        border-radius: 8px;
+        cursor: pointer;
+      }
+
+      /* ===== Reveal animations (re-trigger) ===== */
+      .reveal {
+        opacity: 0;
+        transform: translateY(18px);
+        transition: opacity 0.6s ease, transform 0.6s ease;
+      }
+      .reveal.visible {
+        opacity: 1;
+        transform: none;
+      }
+
+      /* ===== Scroll-to-top button (matches site easing) ===== */
+      #scrollTopBtn {
+        position: fixed;
+        bottom: 28px;
+        right: 28px;
+        z-index: 1500;
+        background: var(--yellow);
+        color: #081124;
+        border: none;
+        border-radius: 50%;
+        width: 50px;
+        height: 50px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 20px;
+        box-shadow: 0 10px 30px rgba(10, 20, 50, 0.12);
+        opacity: 0;
+        transform: translateY(20px);
+        transition: opacity 0.45s ease, transform 0.45s ease;
+      }
+      #scrollTopBtn.show {
+        opacity: 1;
+        transform: translateY(0);
+      }
+
+      /* ===== Responsive tweaks ===== */
+      @media (max-width: 1024px) {
+        .hero {
+          grid-template-columns: 1fr 360px;
+        }
+      }
+      @media (max-width: 900px) {
+        .hero {
+          grid-template-columns: 1fr;
+          padding: 24px 16px;
+        }
+        .cart-drawer {
+          width: 100%;
+        }
+        .modal {
+          grid-template-columns: 1fr;
+        }
+      }
+      @media (max-width: 768px) {
+        .card img {
+          height: 140px;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <header>
+      <div class="nav">
+        <div class="brand">
+          <div class="logo">Big Chupa Shop</div>
+          <nav aria-label="Primary">
+            <div class="links" id="desktopLinks">
+              <a href="#home" onclick="goHome(event)">Home</a>
+              <a href="#featured" onclick="scrollToSection(event,'featured')"
+                >Featured</a
+              >
+              <a href="#shop" onclick="scrollToSection(event,'shop')">Shop</a>
+              <!-- <a href="#contact" onclick="scrollToSection(event,'contact')"
+                >Contact</a
+              > -->
+            </div>
+          </nav>
+        </div>
+
+        <div class="actions">
+          <div style="color: #475569; font-size: 0.95rem">
+            Free shipping over $50
+          </div>
+          <button class="cart-btn" id="cartBtn" aria-label="Open cart">
+            <svg
+              width="20"
+              height="20"
+              viewBox="0 0 24 24"
+              fill="none"
+              xmlns="http://www.w3.org/2000/svg"
+            >
+              <path
+                d="M3 3h2l.4 2M7 13h10l4-8H5.4M7 13L5.4 5M7 13l-2 6h14l-2-6M10 21a1 1 0 100-2 1 1 0 000 2zm6 0a1 1 0 100-2 1 1 0 000 2z"
+                stroke="#0f172a"
+                stroke-width="1.5"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+              />
+            </svg>
+            <span class="cart-badge" id="cartCount">0</span>
+          </button>
+
+          <div
+            class="hamburger"
+            id="hamburger"
+            aria-label="Toggle menu"
+            title="Menu"
+          >
+            <span></span><span></span><span></span>
+          </div>
+        </div>
+      </div>
+
+      <div class="mobile-nav" id="mobileNav">
+        <a href="#home" onclick="mobileNavClick(event,'home')">Home</a>
+        <a href="#featured" onclick="mobileNavClick(event,'featured')"
+          >Featured</a
+        >
+        <a href="#shop" onclick="mobileNavClick(event,'shop')">Shop</a>
+        <!-- <a href="#contact" onclick="mobileNavClick(event,'contact')">Contact</a> -->
+      </div>
+    </header>
+
+    <main>
+      <section class="hero reveal" id="home">
+        <div class="hero-left">
+          <h1 class="reveal">Hand-picked goods, made easy</h1>
+          <p class="reveal" style="transition-delay: 0.05s">
+            Welcome to Big Chupa Shop — curated products, clear pricing, and a
+            delightful checkout. Browse featured picks or explore the full shop.
+          </p>
+          <div class="hero-cta reveal" style="transition-delay: 0.1s">
+            <button class="btn" onclick="scrollToSection(null,'shop')">
+              Shop now
+            </button>
+            <button class="ghost" onclick="openCart()">View cart</button>
+          </div>
+        </div>
+
+        <div class="hero-right">
+          <div class="mini-card reveal">
+            <img src="https://picsum.photos/seed/hero1/600/400" alt="mini1" />
+          </div>
+          <div class="mini-card reveal" style="transition-delay: 0.08s">
+            <img src="https://picsum.photos/seed/hero2/600/400" alt="mini2" />
+          </div>
+          <div class="mini-card reveal" style="transition-delay: 0.16s">
+            <img src="https://picsum.photos/seed/hero3/600/400" alt="mini3" />
+          </div>
+          <div class="mini-card reveal" style="transition-delay: 0.22s">
+            <img src="https://picsum.photos/seed/hero4/600/400" alt="mini4" />
+          </div>
+        </div>
+      </section>
+
+      <section class="section" id="featured">
+        <div class="container">
+          <h2 class="reveal">Featured Products</h2>
+          <p class="reveal" style="transition-delay: 0.04s">
+            Top picks for you — curated and on sale.
+          </p>
+          <div
+            class="grid featured reveal"
+            id="featuredGrid"
+            style="transition-delay: 0.08s"
+          ></div>
+        </div>
+      </section>
+
+      <section class="banner reveal">
+        <div
+          style="
+            max-width: var(--maxw);
+            margin: 0 auto;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 12px;
+            padding: 10px 20px;
+          "
+        >
+          <div>
+            <strong>Limited time:</strong> 15% off selected items — use code
+            <span style="font-weight: 800">CHUPA15</span>
+          </div>
+          <div>
+            <button class="btn" onclick="applyCoupon()">Redeem offer</button>
+          </div>
+        </div>
+      </section>
+
+      <section class="section" id="shop">
+        <div class="container">
+          <h2 class="reveal">Shop All Products</h2>
+          <p
+            class="reveal"
+            style="transition-delay: 0.04s; color: var(--muted)"
+          >
+            Plenty of items — click <em>View</em> for details or add straight to
+            cart.
+          </p>
+          <div
+            class="grid shop-grid reveal"
+            id="shopGrid"
+            style="transition-delay: 0.08s"
+          ></div>
+        </div>
+      </section>
+    </main>
+
+    <footer id="contact">
+      <div class="wrap">
+        <div>
+          <div style="font-weight: 800; color: var(--yellow)">
+            Big Chupa Shop
+          </div>
+          <div style="color: #cbd5e1; margin-top: 6px">
+            Quality goods, curated for your lifestyle.
+          </div>
+        </div>
+        <div style="text-align: right; color: #cbd5e1">
+          <div>hello@bigchupa.example</div>
+          <div>+234 800 000 0000</div>
+        </div>
+      </div>
+    </footer>
+
+    <!-- Cart Drawer -->
+    <aside class="cart-drawer" id="cartDrawer" aria-hidden="true">
+      <div class="cart-head">
+        <div><strong>Your cart</strong></div>
+        <div>
+          <button class="close-btn" onclick="closeCart()">Close</button>
+        </div>
+      </div>
+      <div class="cart-body" id="cartBody"></div>
+      <div class="cart-foot">
+        <div class="cart-total">
+          <div>Total</div>
+          <div id="cartTotal">$0.00</div>
+        </div>
+        <div style="display: flex; gap: 10px">
+          <button class="btn" style="flex: 1" onclick="checkout()">
+            Checkout
+          </button>
+          <button class="ghost" style="flex: 1" onclick="clearCart()">
+            Clear
+          </button>
+        </div>
+      </div>
+    </aside>
+
+    <!-- Modal -->
+    <div
+      class="modal-backdrop"
+      id="modalBackdrop"
+      role="dialog"
+      aria-modal="true"
+    >
+      <div class="modal" id="productModal">
+        <img src="" alt="product image" id="modalImg" />
+        <div class="modal-content">
+          <button class="close-btn" style="float: right" onclick="closeModal()">
+            Close
+          </button>
+          <h3 id="modalTitle" style="margin-top: 6px"></h3>
+          <div id="modalPrice" style="font-weight: 800; margin-top: 6px"></div>
+          <p id="modalDesc" style="color: var(--muted); margin-top: 12px"></p>
+          <div style="margin-top: 16px; display: flex; gap: 12px">
+            <button class="btn" id="modalAdd">Add to cart</button>
+            <button class="ghost" onclick="closeModal()">Close</button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Scroll to top -->
+    <button id="scrollTopBtn" aria-label="Scroll to top">▲</button>
+
+    <script>
+      // --------------------
+      // Data & state
+      // --------------------
+      // const products = Array.from({ length: 30 }).map((_, i) => ({
+      //   id: i + 1,
+      //   name: `Product ${i + 1}`,
+      //   price: parseFloat((Math.random() * 120 + 6).toFixed(2)),
+      //   short: `A crisp description of product ${i + 1}.`,
+      //   long: `This is a longer description for product ${
+      //     i + 1
+      //   }. It includes features, materials, sizing notes and why it's a great choice. Enjoy the crafted details and quality.`,
+      //   img: `https://picsum.photos/seed/p${i + 1}/900/600`,
+      // }));
+      const products = [
+  {
+    id: 1,
+    name: "Classic Sneakers",
+    price: 59.99,
+    short: "Comfortable sneakers perfect for daily wear.",
+    long: "These classic sneakers are made with breathable fabric and durable soles, offering all-day comfort and style. Ideal for casual outings and light sports.",
+    img: "https://picsum.photos/seed/p1/900/600",
+  },
+  {
+    id: 2,
+    name: "Leather Backpack",
+    price: 89.5,
+    short: "A sleek leather backpack for everyday use.",
+    long: "Crafted from premium leather, this backpack combines functionality with elegance. Features multiple compartments and padded straps for extra comfort.",
+    img: "https://picsum.photos/seed/p2/900/600",
+  },
+  {
+    id: 3,
+    name: "Smartwatch Pro",
+    price: 129.99,
+    short: "Track fitness, calls, and notifications easily.",
+    long: "Stay connected with the Smartwatch Pro. Includes heart-rate monitoring, GPS tracking, and seamless phone integration. Perfect for fitness enthusiasts and professionals.",
+    img: "1.jpg",
+  },
+  {
+    id: 4,
+    name: "Wireless Headphones",
+    price: 74.99,
+    short: "Noise-cancelling headphones with rich sound.",
+    long: "Experience premium audio quality with deep bass and clear highs. These wireless headphones feature active noise cancellation and up to 30 hours of playtime.",
+    img: "https://picsum.photos/seed/p4/900/600",
+  },
+  {
+    id: 5,
+    name: "Classic Sneakers",
+    price: 59.99,
+    short: "Comfortable sneakers perfect for daily wear.",
+    long: "These classic sneakers are made with breathable fabric and durable soles, offering all-day comfort and style. Ideal for casual outings and light sports.",
+    img: "https://picsum.photos/seed/p1/900/600",
+  },
+  {
+    id: 6,
+    name: "Leather Backpack",
+    price: 89.5,
+    short: "A sleek leather backpack for everyday use.",
+    long: "Crafted from premium leather, this backpack combines functionality with elegance. Features multiple compartments and padded straps for extra comfort.",
+    img: "https://picsum.photos/seed/p2/900/600",
+  },
+  {
+    id: 7,
+    name: "Smartwatch Pro",
+    price: 129.99,
+    short: "Track fitness, calls, and notifications easily.",
+    long: "Stay connected with the Smartwatch Pro. Includes heart-rate monitoring, GPS tracking, and seamless phone integration. Perfect for fitness enthusiasts and professionals.",
+    img: "https://picsum.photos/seed/p3/900/600",
+  },
+  {
+    id: 8,
+    name: "Wireless Headphones",
+    price: 74.99,
+    short: "Noise-cancelling headphones with rich sound.",
+    long: "Experience premium audio quality with deep bass and clear highs. These wireless headphones feature active noise cancellation and up to 30 hours of playtime.",
+    img: "https://picsum.photos/seed/p4/900/600",
+  },
+  {
+    id: 9,
+    name: "Classic Sneakers",
+    price: 59.99,
+    short: "Comfortable sneakers perfect for daily wear.",
+    long: "These classic sneakers are made with breathable fabric and durable soles, offering all-day comfort and style. Ideal for casual outings and light sports.",
+    img: "https://picsum.photos/seed/p1/900/600",
+  },
+  {
+    id: 10,
+    name: "Leather Backpack",
+    price: 89.5,
+    short: "A sleek leather backpack for everyday use.",
+    long: "Crafted from premium leather, this backpack combines functionality with elegance. Features multiple compartments and padded straps for extra comfort.",
+    img: "https://picsum.photos/seed/p2/900/600",
+  },
+  {
+    id: 11,
+    name: "Smartwatch Pro",
+    price: 129.99,
+    short: "Track fitness, calls, and notifications easily.",
+    long: "Stay connected with the Smartwatch Pro. Includes heart-rate monitoring, GPS tracking, and seamless phone integration. Perfect for fitness enthusiasts and professionals.",
+    img: "https://picsum.photos/seed/p3/900/600",
+  },
+  {
+    id: 12,
+    name: "Wireless Headphones",
+    price: 74.99,
+    short: "Noise-cancelling headphones with rich sound.",
+    long: "Experience premium audio quality with deep bass and clear highs. These wireless headphones feature active noise cancellation and up to 30 hours of playtime.",
+    img: "https://picsum.photos/seed/p4/900/600",
+  },
+  {
+    id: 13,
+    name: "Classic Sneakers",
+    price: 59.99,
+    short: "Comfortable sneakers perfect for daily wear.",
+    long: "These classic sneakers are made with breathable fabric and durable soles, offering all-day comfort and style. Ideal for casual outings and light sports.",
+    img: "https://picsum.photos/seed/p1/900/600",
+  },
+  {
+    id: 14,
+    name: "Leather Backpack",
+    price: 89.5,
+    short: "A sleek leather backpack for everyday use.",
+    long: "Crafted from premium leather, this backpack combines functionality with elegance. Features multiple compartments and padded straps for extra comfort.",
+    img: "https://picsum.photos/seed/p2/900/600",
+  },
+  {
+    id: 15,
+    name: "Smartwatch Pro",
+    price: 129.99,
+    short: "Track fitness, calls, and notifications easily.",
+    long: "Stay connected with the Smartwatch Pro. Includes heart-rate monitoring, GPS tracking, and seamless phone integration. Perfect for fitness enthusiasts and professionals.",
+    img: "https://picsum.photos/seed/p3/900/600",
+  },
+  // 👉 You can continue adding/editing more products manually here...
+];
+
+
+      let cart = loadCart();
+
+      // Elements
+      const featuredGrid = document.getElementById("featuredGrid");
+      const shopGrid = document.getElementById("shopGrid");
+      const cartCount = document.getElementById("cartCount");
+      const cartDrawer = document.getElementById("cartDrawer");
+      const cartBody = document.getElementById("cartBody");
+      const cartTotal = document.getElementById("cartTotal");
+      const modalBackdrop = document.getElementById("modalBackdrop");
+      const modalImg = document.getElementById("modalImg");
+      const modalTitle = document.getElementById("modalTitle");
+      const modalPrice = document.getElementById("modalPrice");
+      const modalDesc = document.getElementById("modalDesc");
+      const modalAdd = document.getElementById("modalAdd");
+      const cartBtn = document.getElementById("cartBtn");
+      const scrollTopBtn = document.getElementById("scrollTopBtn");
+
+      // --------------------
+      // Init render
+      // --------------------
+      renderFeatured();
+      renderShop();
+      refreshCartUI();
+      setupHamburger();
+      setupScrollAnimations();
+      setupScrollTop();
+
+      // --------------------
+      // Renderers
+      // --------------------
+      function renderFeatured() {
+        const items = products.slice(0, 8);
+        featuredGrid.innerHTML = items
+          .map(
+            (p) => `
+        <article class="card reveal">
+          <img src="${p.img}" alt="${escapeHtml(p.name)}">
+          <div class="card-body">
+            <div class="card-title">${escapeHtml(p.name)}</div>
+            <div class="card-desc">${escapeHtml(p.short)}</div>
+            <div class="card-line">
+              <div class="price">$${p.price.toFixed(2)}</div>
+              <div class="card-actions">
+                <button class="small-btn add" onclick="addToCart(${
+                  p.id
+                })">Add</button>
+                <button class="small-btn view" onclick="openModal(${
+                  p.id
+                })">View</button>
+              </div>
+            </div>
+          </div>
+        </article>
+      `
+          )
+          .join("");
+      }
+
+      function renderShop() {
+        shopGrid.innerHTML = products
+          .map(
+            (p) => `
+        <article class="card reveal">
+          <img src="${p.img}" alt="${escapeHtml(p.name)}">
+          <div class="card-body">
+            <div style="display:flex;align-items:center;justify-content:space-between">
+              <div class="card-title">${escapeHtml(p.name)}</div>
+              <div class="price">$${p.price.toFixed(2)}</div>
+            </div>
+            <div class="card-desc">${escapeHtml(p.short)}</div>
+            <div class="card-actions">
+              <button class="small-btn add" onclick="addToCart(${
+                p.id
+              })">Add to cart</button>
+              <button class="small-btn view" onclick="openModal(${
+                p.id
+              })">View details</button>
+            </div>
+          </div>
+        </article>
+      `
+          )
+          .join("");
+      }
+
+      // --------------------
+      // Cart logic
+      // --------------------
+      function addToCart(id, qty = 1) {
+        const prod = products.find((p) => p.id === id);
+        if (!prod) return;
+        const found = cart.find((i) => i.id === id);
+        if (found) {
+          found.qty += qty;
+        } else {
+          cart.push({
+            id: prod.id,
+            name: prod.name,
+            price: prod.price,
+            qty,
+            img: prod.img,
+          });
+        }
+        saveCart();
+        refreshCartUI();
+        // small pop
+        cartBtn.animate(
+          [
+            { transform: "scale(1)" },
+            { transform: "scale(1.06)" },
+            { transform: "scale(1)" },
+          ],
+          { duration: 220 }
+        );
+      }
+
+      function removeFromCart(id) {
+        cart = cart.filter((i) => i.id !== id);
+        saveCart();
+        refreshCartUI();
+      }
+      function changeQty(id, qty) {
+        const it = cart.find((i) => i.id === id);
+        if (!it) return;
+        it.qty = qty;
+        if (it.qty < 1) removeFromCart(id);
+        saveCart();
+        refreshCartUI();
+      }
+
+      function refreshCartUI() {
+        const totalItems = cart.reduce((s, i) => s + i.qty, 0);
+        cartCount.textContent = totalItems;
+
+        if (cart.length === 0) {
+          cartBody.innerHTML =
+            '<div style="color:#94a3b8;padding:18px">Your cart is empty — add some items.</div>';
+        } else {
+          cartBody.innerHTML = cart
+            .map((item) => {
+              const lineTotal = (item.price * item.qty).toFixed(2);
+              return `
+            <div class="cart-item">
+              <img src="${item.img}" alt="${escapeHtml(item.name)}">
+              <div class="cart-meta">
+                <h4>${escapeHtml(item.name)}</h4>
+                <div style="color:var(--muted)">$${item.price.toFixed(
+                  2
+                )} each — <strong>$${lineTotal}</strong></div>
+                <div class="qty-controls">
+                  <button onclick="changeQty(${item.id}, ${
+                item.qty - 1
+              })">-</button>
+                  <div style="min-width:34px;text-align:center;border:1px solid #eef2ff;padding:6px;border-radius:8px">${
+                    item.qty
+                  }</div>
+                  <button onclick="changeQty(${item.id}, ${
+                item.qty + 1
+              })">+</button>
+                  <button style="margin-left:auto;background:transparent;border:0;color:#ef4444;cursor:pointer" onclick="removeFromCart(${
+                    item.id
+                  })">Remove</button>
+                </div>
+              </div>
+            </div>
+          `;
+            })
+            .join("");
+        }
+
+        const totalAmount = cart.reduce((s, i) => s + i.price * i.qty, 0);
+        cartTotal.textContent = `$${totalAmount.toFixed(2)}`;
+      }
+
+      function clearCart() {
+        if (confirm("Clear all items from your cart?")) {
+          cart = [];
+          saveCart();
+          refreshCartUI();
+          closeCart();
+        }
+      }
+      function checkout() {
+        if (cart.length === 0) {
+          alert("Your cart is empty.");
+          return;
+        }
+        alert(
+          "Checkout (demo): " +
+            cart.reduce((s, i) => s + i.qty, 0) +
+            " items — total " +
+            cartTotal.textContent
+        );
+        cart = [];
+        saveCart();
+        refreshCartUI();
+        closeCart();
+      }
+
+      function openCart() {
+        cartDrawer.classList.add("open");
+        cartDrawer.setAttribute("aria-hidden", "false");
+      }
+      function closeCart() {
+        cartDrawer.classList.remove("open");
+        cartDrawer.setAttribute("aria-hidden", "true");
+      }
+
+      cartBtn.addEventListener("click", () => {
+        if (cartDrawer.classList.contains("open")) closeCart();
+        else openCart();
+      });
+
+      // --------------------
+      // Modal (details)
+      // --------------------
+      let modalProductId = null;
+      function openModal(id) {
+        const p = products.find((x) => x.id === id);
+        if (!p) return;
+        modalProductId = id;
+        modalImg.src = p.img;
+        modalTitle.textContent = p.name;
+        modalPrice.textContent = `$${p.price.toFixed(2)}`;
+        modalDesc.textContent = p.long;
+        modalAdd.onclick = () => {
+          addToCart(id);
+          closeModal();
+          openCart();
+        };
+        modalBackdrop.classList.add("show");
+      }
+      function closeModal() {
+        modalBackdrop.classList.remove("show");
+        modalProductId = null;
+      }
+      modalBackdrop.addEventListener("click", (e) => {
+        if (e.target === modalBackdrop) closeModal();
+      });
+
+      // --------------------
+      // Hamburger & mobile nav
+      // --------------------
+      function setupHamburger() {
+        const hamburger = document.getElementById("hamburger");
+        const mobileNav = document.getElementById("mobileNav");
+        let open = false;
+        hamburger.addEventListener("click", () => {
+          open = !open;
+          mobileNav.classList.toggle("show", open);
+          hamburger.classList.toggle("open", open);
+          const spans = hamburger.querySelectorAll("span");
+          if (open) {
+            spans[0].style.transform = "translateY(6px) rotate(45deg)";
+            spans[1].style.opacity = "0";
+            spans[2].style.transform = "translateY(-6px) rotate(-45deg)";
+          } else {
+            spans[0].style.transform = "";
+            spans[1].style.opacity = "";
+            spans[2].style.transform = "";
+          }
+        });
+      }
+      function mobileNavClick(e, id) {
+        e.preventDefault();
+        document.getElementById(id).scrollIntoView({ behavior: "smooth" });
+        document.getElementById("mobileNav").classList.remove("show");
+        const hamburger = document.getElementById("hamburger");
+        hamburger.classList.remove("open");
+        const spans = hamburger.querySelectorAll("span");
+        spans[0].style.transform = "";
+        spans[1].style.opacity = "";
+        spans[2].style.transform = "";
+      }
+
+      // --------------------
+      // Scroll reveal animations (re-trigger)
+      // --------------------
+      function setupScrollAnimations() {
+        const observer = new IntersectionObserver(
+          (entries) => {
+            entries.forEach((entry) => {
+              if (entry.isIntersecting) {
+                entry.target.classList.add("visible");
+              } else {
+                entry.target.classList.remove("visible");
+              }
+            });
+          },
+          { threshold: 0.18 }
+        );
+        document
+          .querySelectorAll(".reveal")
+          .forEach((el) => observer.observe(el));
+        document
+          .querySelectorAll(".card.reveal")
+          .forEach((el) => observer.observe(el));
+      }
+
+      // --------------------
+      // Scroll-to-top button logic (show after 100px) - matches easing
+      // --------------------
+      function setupScrollTop() {
+        const btn = document.getElementById("scrollTopBtn");
+        window.addEventListener("scroll", () => {
+          if (window.scrollY > 100) btn.classList.add("show");
+          else btn.classList.remove("show");
+        });
+        btn.addEventListener("click", () =>
+          window.scrollTo({ top: 0, behavior: "smooth" })
+        );
+      }
+
+      // --------------------
+      // Utils (persistence etc.)
+      // --------------------
+      function saveCart() {
+        localStorage.setItem("bc_cart_v1", JSON.stringify(cart));
+      }
+      function loadCart() {
+        try {
+          const raw = localStorage.getItem("bc_cart_v1");
+          return raw ? JSON.parse(raw) : [];
+        } catch (e) {
+          return [];
+        }
+      }
+      function escapeHtml(str) {
+        return String(str)
+          .replaceAll("&", "&amp;")
+          .replaceAll("<", "&lt;")
+          .replaceAll(">", "&gt;")
+          .replaceAll('"', "&quot;");
+      }
+      function applyCoupon() {
+        alert("Coupon CHUPA15 applied at checkout (demo)");
+      }
+      function goHome(e) {
+        e && e.preventDefault();
+        window.scrollTo({ top: 0, behavior: "smooth" });
+      }
+      function scrollToSection(e, id) {
+        e && e.preventDefault();
+        document.getElementById(id).scrollIntoView({ behavior: "smooth" });
+      }
+
+      // --------------------
+      // Initial render helpers (call after functions defined)
+      // --------------------
+      // already called above: renderFeatured(), renderShop(), refreshCartUI(), setupHamburger(), setupScrollAnimations(), setupScrollTop();
+    </script>
+  </body>
+</html>
